@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Packhouse Management System</title>
+  <style>
+    body {
+      font-family: Inter, system-ui, Segoe UI, Roboto, Arial;
+      margin: 10px;
+      background: #437958;
+      color: #0b1220;
+      image-rendering: optimizeSpeed;
+    }
+    h1 { margin: 0 0 6px; }
+    h2 { margin: 0 0 18px; font-weight: 600; color: #374151; }
+    .card {
+      background: white;
+      padding: 14px;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      max-width: 1400px;
+      margin-bottom: 25px;
+    }
+    form .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    input, select {
+      padding: 8px;
+      border: 1px solid #e6e9ef;
+      border-radius: 6px;
+      min-width: 200px;
+    }
+    button {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 0;
+      background: #0ea5a4;
+      color: white;
+      cursor: pointer;
+    }
+
+.logo {
+  width: 80px;          /* adjust as needed */
+  border-radius: 5px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    th, td {
+      padding: 8px;
+      border-bottom: 1px solid #eef1f6;
+      text-align: left;
+      font-size: 14px;
+    }
+    .muted { color: #6b7280; font-size: 13px; }
+    .actions button {
+      background: transparent;
+      color: #374151;
+      border: 1px solid #e6e9ef;
+      padding: 6px;
+      border-radius: 6px;
+      margin-right: 6px;
+      cursor: pointer;
+    }
+    @media (max-width:640px) {
+      form .row { flex-direction: column; }
+      input, select { width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- PRODUCTS PACKED SECTION -->
+  <div class="card">
+    <h1>Packhouse Management System</h1>
+    <img src="images/Persi-Sachets-Phytoseiulus-Persimilis.jpg" alt="images/Persi-Sachets-Phytoseiulus-Persimilis.jpg" class="logo" />
+
+    <h2>Products Packed — Add / View</h2>
+    <p class="muted">Record products that have been packed in the packhouse. Data is stored locally in your browser.</p>
+
+    <form id="packForm" onsubmit="return false;">
+      <div class="row">
+        <input id="productName" placeholder="Product Name" />
+        <select id="species">
+          <option value="product">Select species</option>
+          <option>Phytoseiulus persimilis</option>
+          <option>Other species</option>
+        </select>
+        <input id="batchNo" placeholder="B-0000000001" />
+        <input id="packDate" type="date" />
+        <input id="quantity" placeholder="Quantity packed" />
+        <select id="quantityType">
+          <option value="">Select quantity type</option>
+          <option>1M</option>
+          <option>2M</option>
+          <option>5M</option>
+          <option>10M</option>
+          <option>20M</option>
+        </select>
+        <select id="packageType">
+          <option value="">Select package type</option>
+          <option>1,000</option>
+          <option>10,000</option>
+          <option>100,000</option>
+          <option>1M</option>
+        <input id="packName" placeholder="packer's name" />
+        <select id="packer">
+          <option value="">Packer (select)</option>
+          <option>mary</option>
+          <option>Jane</option>
+          <option>Sheila</option>
+        </select>
+        <select id="DestinationType">
+          <option value="">Destination type (select)</option>
+          <option>local</option>
+          <option>Export</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button id="saveBtn">Save packed item</button>
+        <button id="clearAll" type="button" style="background:#ef4444">Clear all</button>
+      </div>
+    </form>
+
+    <table id="packedTable">
+      <thead>
+        <tr><th>Product</th><th>Batch</th><th>Date</th><th>Qty</th><th>Packer</th><th>Package</th><th></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="muted" style="margin-top:10px">Tip: use the form above to add items. You can edit or delete each row.</p>
+  </div>
+
+  <!-- QUALITY CONTROL SECTION -->
+  <div class="card">
+    <h2>Quality Control — Record Inspections</h2>
+    <p class="muted">Track quality checks performed on packed products.</p>
+
+    <form id="qcForm" onsubmit="return false;">
+      <div class="row">
+        <input id="qcProduct" placeholder="Phytoseiulus persimilis" />
+        <input id="QcBatch" placeholder="0000000001" required />
+        <input id="qcDate" type="date" />
+        <select id="qcInspector">
+          <option value="">Inspector (select)</option>
+          <option>Chelsea</option>
+          <option>Susan</option>
+          <option>Denis</option>
+        </select>
+        <select id="QcGrade">
+          <option value="">Select grade</option>
+          <option>Mortality below 5 pct</option>
+          <option>Mortality 5-10 pct</option>
+          <option>Mortality above 10 pct</option>
+        </select>
+        <input id="qcRemarks" placeholder="Remarks / Notes" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button id="qcSaveBtn">Save QC Record</button>
+        <button id="qcClearAll" type="button" style="background:#ef4444">Clear all</button>
+      </div>
+    </form>
+
+    <table id="qcTable">
+      <thead>
+        <tr><th>Product</th><th>Batch</th><th>Date</th><th>Inspector</th><th>Grade</th><th>Remarks</th><th></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- SCRIPT SECTION -->
+  <script>
+    // ---------- PACKED PRODUCTS ----------
+    const STORAGE_KEY = 'packed_products_v1';
+    const form = document.getElementById('packForm');
+    const tBody = document.querySelector('#packedTable tbody');
+    const saveBtn = document.getElementById('saveBtn');
+    const clearAllBtn = document.getElementById('clearAll');
+
+    const fProduct = document.getElementById('productName');
+    const fBatch = document.getElementById('batchNo');
+    const fDate = document.getElementById('packDate');
+    const fQty = document.getElementById('quantity');
+    const fPacker = document.getElementById('packer');
+    const fPackage = document.getElementById('packageType');
+
+    let items = [];
+    let editingId = null;
+
+    function uid() { return 'p_' + Math.random().toString(36).slice(2, 9); }
+
+    function load() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); items = raw ? JSON.parse(raw) : []; }
+      catch(e) { items = []; console.error(e); }
+    }
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
+
+    function render() {
+      tBody.innerHTML = '';
+      if (items.length === 0) {
+        tBody.innerHTML = '<tr><td colspan="7" class="muted">No packed items yet.</td></tr>';
+        return;
+      }
+      items.forEach(it => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${escapeHtml(it.product)}</td>
+          <td>${escapeHtml(it.batch)}</td>
+          <td>${it.date || ''}</td>
+          <td>${it.qty}</td>
+          <td>${escapeHtml(it.packer)}</td>
+          <td>${escapeHtml(it.package)}</td>
+          <td class="actions">
+            <button data-id="${it.id}" data-action="edit">Edit</button>
+            <button data-id="${it.id}" data-action="delete">Delete</button>
+          </td>`;
+        tBody.appendChild(tr);
+      });
+      attachRowHandlers();
+    }
+
+    function attachRowHandlers() {
+      document.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.onclick = (e) => {
+          const id = e.target.dataset.id;
+          const action = e.target.dataset.action;
+          if (action === 'edit') startEdit(id);
+          if (action === 'delete') removeItem(id);
+        };
+      });
+    }
+
+    function startEdit(id) {
+      const it = items.find(x => x.id === id); if (!it) return;
+      editingId = id;
+      fProduct.value = it.product;
+      fBatch.value = it.batch;
+      fDate.value = it.date || '';
+      fQty.value = it.qty;
+      fPacker.value = it.packer;
+      fPackage.value = it.package || '';
+      saveBtn.textContent = 'Update item';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function clearForm() {
+      editingId = null;
+      form.reset();
+      saveBtn.textContent = 'Save packed item';
+    }
+
+    function removeItem(id) {
+      if (!confirm('Delete this packed record?')) return;
+      items = items.filter(x => x.id !== id);
+      save(); render();
+    }
+
+    saveBtn.addEventListener('click', () => {
+      const payload = {
+        product: fProduct.value.trim(),
+        batch: fBatch.value.trim(),
+        date: fDate.value || '',
+        qty: Number(fQty.value) || 0,
+        packer: fPacker.value.trim(),
+        package: fPackage.value
+      };
+      if (!payload.product || !payload.batch) return alert('Product and batch are required');
+      if (editingId) {
+        const i = items.findIndex(x => x.id === editingId);
+        if (i > -1) items[i] = { ...items[i], ...payload };
+      } else {
+        items.unshift({ id: uid(), ...payload });
+      }
+      save(); render(); clearForm();
+    });
+
+    clearAllBtn.addEventListener('click', () => {
+      if (!confirm('Clear ALL packed items from browser storage?')) return;
+      items = []; save(); render(); clearForm();
+    });
+
+    // ---------- QUALITY CONTROL ----------
+    const QC_KEY = 'packhouse_qc_v1';
+    const qcForm = document.getElementById('qcForm');
+    const qcTbody = document.querySelector('#qcTable tbody');
+    const qcSaveBtn = document.getElementById('qcSaveBtn');
+    const qcClearAll = document.getElementById('qcClearAll');
+
+    const fQcProduct = document.getElementById('qcProduct');
+    const fQcBatch = document.getElementById('qcBatch');
+    const fQcDate = document.getElementById('qcDate');
+    const fQcInspector = document.getElementById('qcInspector');
+    const fQcGrade = document.getElementById('qcGrade');
+    const fQcRemarks = document.getElementById('qcRemarks');
+
+    let qcItems = [];
+    let qcEditingId = null;
+
+    function loadQC() {
+      try { qcItems = JSON.parse(localStorage.getItem(QC_KEY)) || []; }
+      catch(e) { qcItems = []; }
+    }
+    function saveQC() {
+      localStorage.setItem(QC_KEY, JSON.stringify(qcItems));
+    }
+
+    function renderQC() {
+      qcTbody.innerHTML = '';
+      if (qcItems.length === 0) {
+        qcTbody.innerHTML = '<tr><td colspan="7" class="muted">No quality control records yet.</td></tr>';
+        return;
+      }
+      qcItems.forEach(it => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${escapeHtml(it.product)}</td>
+          <td>${escapeHtml(it.batch)}</td>
+          <td>${it.date || ''}</td>
+          <td>${escapeHtml(it.inspector)}</td>
+          <td>${escapeHtml(it.grade)}</td>
+          <td>${escapeHtml(it.remarks)}</td>
+          <td class="actions">
+            <button data-id="${it.id}" data-action="edit">Edit</button>
+            <button data-id="${it.id}" data-action="delete">Delete</button>
+          </td>`;
+        qcTbody.appendChild(tr);
+      });
+      attachQcHandlers();
+    }
+
+    function attachQcHandlers() {
+      qcTbody.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.onclick = e => {
+          const id = e.target.dataset.id;
+          const action = e.target.dataset.action;
+          if (action === 'edit') startQcEdit(id);
+          if (action === 'delete') removeQcItem(id);
+        };
+      });
+    }
+
+    function startQcEdit(id) {
+      const it = qcItems.find(x => x.id === id); if (!it) return;
+      qcEditingId = id;
+      fQcProduct.value = it.product;
+      fQcBatch.value = it.batch;
+      fQcDate.value = it.date || '';
+      fQcInspector.value = it.inspector || '';
+      fQcGrade.value = it.grade || '';
+      fQcRemarks.value = it.remarks || '';
+      qcSaveBtn.textContent = 'Update QC record';
+    }
+
+    function clearQcForm() {
+      qcEditingId = null;
+      qcForm.reset();
+      qcSaveBtn.textContent = 'Save QC Record';
+    }
+
+    function removeQcItem(id) {
+      if (!confirm('Delete this quality control record?')) return;
+      qcItems = qcItems.filter(x => x.id !== id);
+      saveQC(); renderQC();
+    }
+
+    qcSaveBtn.addEventListener('click', () => {
+      const payload = {
+        product: fQcProduct.value.trim(),
+        batch: fQcBatch.value.trim(),
+        date: fQcDate.value || '',
+        inspector: fQcInspector.value.trim(),
+        grade: fQcGrade.value,
+        remarks: fQcRemarks.value.trim()
+      };
+      if (!payload.product || !payload.batch) return alert('Product and batch are required');
+      if (qcEditingId) {
+        const i = qcItems.findIndex(x => x.id === qcEditingId);
+        if (i > -1) qcItems[i] = { ...qcItems[i], ...payload };
+      } else {
+        qcItems.unshift({ id: uid(), ...payload });
+      }
+      saveQC(); renderQC(); clearQcForm();
+    });
+
+    qcClearAll.addEventListener('click', () => {
+      if (!confirm('Clear ALL QC records?')) return;
+      qcItems = []; saveQC(); renderQC(); clearQcForm();
+    });
+
+    function escapeHtml(s) {
+      if (!s) return '';
+      return s.toString().replace(/[&<>"']/g, c =>
+        ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])
+      );
+    }
+
+    // Initialize both sections
+    load(); render();
+    loadQC(); renderQC();
+  </script>
+</body>
+</html>
